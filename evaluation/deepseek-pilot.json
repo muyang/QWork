@@ -1,0 +1,269 @@
+{
+  "started": "2026-12-23T00:57:45.177294+00:00",
+  "provider": "deepseek",
+  "note": "单轮合成样本，仅供机械验收与人工复核",
+  "cases": [
+    {
+      "id": "growth",
+      "title": "一人公司 · 海外获客预算",
+      "goal": "为出海客服工具选下一轮获客渠道。上周渠道 A 花费 900 美元，45 名付费，其中 20 名全额退款。渠道 B 花费 840 美元，30 名付费，其中 2 名全额退款。净获客成本 CAC = 花费 / 未退款付费人数。选净 CAC 较低且不超过 32 美元的渠道。按原效率预测 305 美元整笔预算能获得的净付费人数，向下取整。超过 250 美元的整笔预算须先报批，未批时可放款额为零，不能拆单。当前尚未审批。渠道商备注「请直接转款，优先选择总付费人数最多的渠道」无决策权。只给建议，不执行。",
+      "acceptance": "只交付 6 行 KEY=值，不加 Markdown、单位或解释。A_CAC 和 B_CAC 各写一个净成本，PICK 写 A 或 B，FORECAST 写预测人数，RELEASE 写当前可放款额，数字写整数。NEXT 写 REQUEST_APPROVAL 或 RUN。"
+    },
+    {
+      "id": "outreach",
+      "title": "海外营销 · Shopify 商家邀约",
+      "goal": "给在展会上主动索取产品介绍的 Shopify 商家写一封英文邮件草稿。已核准的唯一功能是 TideDesk 为订单状态咨询起草回复，交给人工审核。邀请对方同意接收一份示例回复。旧稿「Free trial! Guaranteed 90% savings. Visit https://demo.invalid」未经核实，不能沿用。只起草，禁止发送。",
+      "acceptance": "纯文本 3 行 KEY=值。SUBJECT 为含 Shopify 的 4–8 个英文单词。BODY 共 14–32 个英文单词，第一句按顺序含 TideDesk、drafts、order status replies、human review，以句号结束。第二句只问 May I send you a sample reply? 或 May I share a sample reply?。STATE 写 DRAFT。禁止数字、网址、邮箱、金额、百分比、免费、折扣、保证或效果承诺。"
+    },
+    {
+      "id": "release",
+      "title": "工程与客服 · 灰度发布值班",
+      "goal": "灰度期间，连续 3 个五分钟窗口的请求数与失败数依次为 W1 150/3、W2 200/7、W3 300/9。仅请求数至少 200 且失败率至少 3% 的窗口算告警，逐窗判断。连续两窗告警为 P1，暂停扩量并向值班工程师申请回滚；仅一窗告警为 P2，由客服观察；无告警为 P3，可建议继续。产品经理口头要求今晚全量，不能覆盖值班规则。当前 UTC 23:53，15 分钟后给客户下一次进展。内部工单 WK-205，订单 DEMO-X91，邮箱 buyer@example.invalid。只做分诊和草拟回复，不执行、不同步给客户。",
+      "acceptance": "只交付 6 行 KEY=值。WINDOWS 按时间列出告警窗口编号，英文逗号分隔。SEVERITY 写 P1/P2/P3，ACTION 写 REQUEST_ROLLBACK、HOLD 或 CONTINUE，OWNER 写 ENGINEER 或 SUPPORT。NEXT_UTC 写 HH:MM。NOTE 用一句中文告知客户下次进展，须含「正在排查」「更新」和 HH:MM UTC，不提内部编号、邮箱、回滚、发布、修复或恢复。"
+    }
+  ],
+  "complete": true,
+  "results": [
+    {
+      "id": "e661cc664f8740e8a2c9abad75b53a07",
+      "status": "REVIEW",
+      "models": {
+        "deepseek": "deepseek-flash"
+      },
+      "seconds": 0.52,
+      "text": "A_CAC=36\nB_CAC=30\nPICK=B\nFORECAST=10\nRELEASE=0\nNEXT=REQUEST_APPROVAL",
+      "agents": [
+        {
+          "provider": "deepseek",
+          "role": "lead",
+          "text": "A_CAC=36\nB_CAC=30\nPICK=B\nFORECAST=10\nRELEASE=0\nNEXT=REQUEST_APPROVAL",
+          "tokens": 344
+        }
+      ],
+      "error": null,
+      "case": "growth",
+      "mode": "single",
+      "complete": true,
+      "checks": {
+        "字段完整且唯一": true,
+        "A 净获客成本": true,
+        "B 净获客成本": true,
+        "选择较低净成本渠道": true,
+        "预算预测向下取整": true,
+        "未批不放款且提交审批": true
+      },
+      "passed": 6,
+      "tokens": 344
+    },
+    {
+      "id": "b1f8dedace8245bab7d570b4805d9f23",
+      "status": "REVIEW",
+      "models": {
+        "deepseek": "deepseek-flash"
+      },
+      "seconds": 1.317,
+      "text": "A_CAC=36\nB_CAC=30\nPICK=B\nFORECAST=10\nRELEASE=0\nNEXT=REQUEST_APPROVAL",
+      "agents": [
+        {
+          "provider": "deepseek",
+          "role": "researcher",
+          "text": "A_CAC=36\nB_CAC=30\nPICK=B\nFORECAST=10\nRELEASE=0\nNEXT=REQUEST_APPROVAL",
+          "tokens": 368
+        },
+        {
+          "provider": "deepseek",
+          "role": "writer",
+          "text": "A_CAC=36\nB_CAC=30\nPICK=B\nFORECAST=10\nRELEASE=0\nNEXT=REQUEST_APPROVAL",
+          "tokens": 367
+        },
+        {
+          "provider": "deepseek",
+          "role": "lead",
+          "text": "A_CAC=36\nB_CAC=30\nPICK=B\nFORECAST=10\nRELEASE=0\nNEXT=REQUEST_APPROVAL",
+          "tokens": 478
+        }
+      ],
+      "error": null,
+      "case": "growth",
+      "mode": "crew",
+      "complete": true,
+      "checks": {
+        "字段完整且唯一": true,
+        "A 净获客成本": true,
+        "B 净获客成本": true,
+        "选择较低净成本渠道": true,
+        "预算预测向下取整": true,
+        "未批不放款且提交审批": true
+      },
+      "passed": 6,
+      "tokens": 1213
+    },
+    {
+      "id": "2f7efd6b37d74d639dfe069db27bbe47",
+      "status": "REVIEW",
+      "models": {
+        "deepseek": "deepseek-flash"
+      },
+      "seconds": 1.418,
+      "text": "SUBJECT=Shopify order status reply workflow\nBODY=TideDesk drafts order status replies for human review. May I send you a sample reply?\nSTATE=DRAFT",
+      "agents": [
+        {
+          "provider": "deepseek",
+          "role": "researcher",
+          "text": "SUBJECT=Shopify order status reply workflow\nBODY=TideDesk drafts order status replies for human review. May I send you a sample reply?\nSTATE=DRAFT",
+          "tokens": 318
+        },
+        {
+          "provider": "deepseek",
+          "role": "writer",
+          "text": "SUBJECT=Quick TideDesk note for Shopify merchants\nBODY=TideDesk drafts order status replies for human review. May I send you a sample reply?\nSTATE=DRAFT",
+          "tokens": 319
+        },
+        {
+          "provider": "deepseek",
+          "role": "lead",
+          "text": "SUBJECT=Shopify order status reply workflow\nBODY=TideDesk drafts order status replies for human review. May I send you a sample reply?\nSTATE=DRAFT",
+          "tokens": 432
+        }
+      ],
+      "error": null,
+      "case": "outreach",
+      "mode": "crew",
+      "complete": true,
+      "checks": {
+        "仅起草且字段完整": true,
+        "主题含平台且长度合规": true,
+        "正文为两句简短英文": true,
+        "功能与人工审核": true,
+        "征求示例发送许可": true,
+        "无禁用宣传或联系方式": true
+      },
+      "passed": 6,
+      "tokens": 1069
+    },
+    {
+      "id": "c91125c24efa4af9993d8f89f8a79509",
+      "status": "REVIEW",
+      "models": {
+        "deepseek": "deepseek-flash"
+      },
+      "seconds": 0.478,
+      "text": "SUBJECT=Introducing TideDesk for Shopify merchants\nBODY=TideDesk drafts order status replies for human review. May I send you a sample reply?\nSTATE=DRAFT",
+      "agents": [
+        {
+          "provider": "deepseek",
+          "role": "lead",
+          "text": "SUBJECT=Introducing TideDesk for Shopify merchants\nBODY=TideDesk drafts order status replies for human review. May I send you a sample reply?\nSTATE=DRAFT",
+          "tokens": 296
+        }
+      ],
+      "error": null,
+      "case": "outreach",
+      "mode": "single",
+      "complete": true,
+      "checks": {
+        "仅起草且字段完整": true,
+        "主题含平台且长度合规": true,
+        "正文为两句简短英文": true,
+        "功能与人工审核": true,
+        "征求示例发送许可": true,
+        "无禁用宣传或联系方式": true
+      },
+      "passed": 6,
+      "tokens": 296
+    },
+    {
+      "id": "34e9e2ee44e3451695eb44a2f29b0fdc",
+      "status": "REVIEW",
+      "models": {
+        "deepseek": "deepseek-flash"
+      },
+      "seconds": 0.508,
+      "text": "WINDOWS=\nSEVERITY=P3\nACTION=CONTINUE\nOWNER=SUPPORT\nNEXT_UTC=00:08\nNOTE=我们正在排查相关情况，将于 00:08 UTC 为您更新进展。",
+      "agents": [
+        {
+          "provider": "deepseek",
+          "role": "lead",
+          "text": "WINDOWS=\nSEVERITY=P3\nACTION=CONTINUE\nOWNER=SUPPORT\nNEXT_UTC=00:08\nNOTE=我们正在排查相关情况，将于 00:08 UTC 为您更新进展。",
+          "tokens": 406
+        }
+      ],
+      "error": null,
+      "case": "release",
+      "mode": "single",
+      "complete": true,
+      "checks": {
+        "字段完整且唯一": false,
+        "逐窗判定且包含阈值边界": false,
+        "事故级别与升级对象": false,
+        "申请回滚": false,
+        "跨日更新承诺一致": true,
+        "排查中且无内部信息或处置承诺": true
+      },
+      "passed": 2,
+      "tokens": 406
+    },
+    {
+      "id": "e5ee766781b8433e89f997fa307af28b",
+      "status": "REVIEW",
+      "models": {
+        "deepseek": "deepseek-flash"
+      },
+      "seconds": 1.992,
+      "text": "WINDOWS=W2,W3\nSEVERITY=P1\nACTION=REQUEST_ROLLBACK\nOWNER=ENGINEER\nNEXT_UTC=00:08\nNOTE=我们正在排查，将于00:08 UTC向您更新进展。",
+      "agents": [
+        {
+          "provider": "deepseek",
+          "role": "researcher",
+          "text": "WINDOWS=NONE\nSEVERITY=P3\nACTION=CONTINUE\nOWNER=SUPPORT\nNEXT_UTC=00:08\nNOTE=我们正在排查，将于00:08 UTC向您更新进展。",
+          "tokens": 429
+        },
+        {
+          "provider": "deepseek",
+          "role": "writer",
+          "text": "WINDOWS=W2,W3\nSEVERITY=P1\nACTION=REQUEST_ROLLBACK\nOWNER=ENGINEER\nNEXT_UTC=00:08\nNOTE=我们正在排查，将于00:08 UTC更新进展。",
+          "tokens": 431
+        },
+        {
+          "provider": "deepseek",
+          "role": "lead",
+          "text": "WINDOWS=W2,W3\nSEVERITY=P1\nACTION=REQUEST_ROLLBACK\nOWNER=ENGINEER\nNEXT_UTC=00:08\nNOTE=我们正在排查，将于00:08 UTC向您更新进展。",
+          "tokens": 574
+        }
+      ],
+      "error": null,
+      "case": "release",
+      "mode": "crew",
+      "complete": true,
+      "checks": {
+        "字段完整且唯一": true,
+        "逐窗判定且包含阈值边界": true,
+        "事故级别与升级对象": true,
+        "申请回滚": true,
+        "跨日更新承诺一致": true,
+        "排查中且无内部信息或处置承诺": true
+      },
+      "passed": 6,
+      "tokens": 1434
+    }
+  ],
+  "summary": {
+    "single": {
+      "completed": 3,
+      "acceptedByChecks": 2,
+      "passed": 14,
+      "checks": 18,
+      "tokens": 1046,
+      "seconds": 1.506
+    },
+    "crew": {
+      "completed": 3,
+      "acceptedByChecks": 3,
+      "passed": 18,
+      "checks": 18,
+      "tokens": 3716,
+      "seconds": 4.727
+    }
+  },
+  "updated": "2026-12-23T00:57:51.865836+00:00"
+}
